@@ -2,7 +2,7 @@ const KEY='ajedrez2c2.web.v1';
 const defaults={profile:{name:'Jugador',avatar:'♞'},games:[]};
 export class LocalStore{
  constructor(){this.data=this.read();}
- read(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch{return structuredClone(defaults);}}
+ read(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch{return JSON.parse(JSON.stringify(defaults));}}
  write(){localStorage.setItem(KEY,JSON.stringify(this.data));}
  profile(){return this.data.profile;}
  updateProfile(name,avatar){this.data.profile={name:String(name||'Jugador').trim().slice(0,22)||'Jugador',avatar:avatar||'♞'};this.write();}
