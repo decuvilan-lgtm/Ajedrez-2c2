@@ -27,7 +27,7 @@ src/
     team-control-policy.js # política pura de delegación temporal 2C2
     nexus-rating.js        # fórmulas NEXUS V2 individual y por pareja
     friends-service.js     # solicitudes y lista local de amistades
-    club-authority.js      # jerarquía de roles, cupos y permisos de clubes\n    club-service.js        # catálogo, membresía, solicitudes, invitaciones y creación local
+    club-authority.js      # jerarquía de roles, cupos y permisos de clubes\n    club-service.js        # catálogo, membresía, solicitudes, invitaciones y creación local\n    club-chat-service.js   # chat, emotes, desafíos amistosos 1C1/2C2 y partidas observables
   ui/
     board-view.js         # render e interacción del tablero
     match-view.js         # presentación de partida
@@ -39,7 +39,7 @@ tests/
   nexus-rating.test.js     # cálculos NEXUS V2 y separación de parejas
   match-controller.test.js # turnos, relojes, resultados y tablas
   friends-service.test.js  # solicitudes y persistencia de amistades
-  club-authority.test.js   # permisos y jerarquía de clubes\n  club-service.test.js    # catálogo, acceso y ciclo de membresía de clubes
+  club-authority.test.js   # permisos y jerarquía de clubes\n  club-service.test.js    # catálogo, acceso y ciclo de membresía de clubes\n  club-chat-service.test.js # chat, desafíos, equipos y replay de partidas amistosas
 .github/workflows/
   web-checks.yml          # validación automática en GitHub Actions
 ```
