@@ -114,7 +114,7 @@ El prototipo actual en el repositorio destino es solo una demostración local:
 - Usa piezas Unicode y depende de una librería externa CDN.
 Por tanto, no debe confundirse con la reconstrucción ni ampliarse suponiendo que ya representa las reglas del juego original.
 
-## 6. Plan de ejecución por etapas
+## 6. Estado real de la reconstrucción web (actualización 2026-12-16)\n\n### Portado parcialmente\n- Módulos iniciales de partida local, tablero y HUD (`src/domain/match-controller.js`, `src/ui/board-view.js`, `src/ui/match-view.js`).\n- Perfil local con nombre/avatar y persistencia de partidas en `localStorage` (`src/domain/local-store.js`).\n- Listado de historial local y apertura de una partida guardada en modo de solo lectura.\n- Panel descriptivo inicial de análisis basado en SAN (capturas, jaques y mate); no es Stockfish ni clasifica calidad de jugadas.\n- Guardado manual y al salir/cambiar de partida; almacenamiento limitado al navegador/dispositivo.\n\n### Aún no portado o no validado\n- Navegación paso a paso del replay, promoción elegible, reglas y protocolos completos 2C2, bots, Stockfish, NEXUS, pantallas sociales/competitivas y assets originales.\n- No hay sincronización ni backend online.\n- No se han ejecutado pruebas automatizadas en navegador ni validación visual en Android.\n\n## 7. Plan de ejecución por etapas
 
 1. **Auditoría y mapa de paridad**: leer escenas/scripts/recursos y mapear cada función con su fuente y estado (local, preparado, pendiente).
 2. **Fundación web**: módulos, estado canónico, navegación, almacenamiento, eventos globales y contratos de servicios.
@@ -126,7 +126,7 @@ Por tanto, no debe confundirse con la reconstrucción ni ampliarse suponiendo qu
 8. **Online real**: solo después de definir/implementar backend autoritativo, autenticación, salas, matchmaking, reloj, reconexión y seguridad.
 9. **QA y publicación**: pruebas unitarias/contratos, flujos completos, responsive vertical/horizontal, regresión y GitHub Pages.
 
-## 7. Criterio de finalización
+## 8. Criterio de finalización
 
 No se declarará completa la reconstrucción por tener una página que carga o un tablero que mueve piezas. Cada elemento del inventario debe quedar marcado como:
 - Portado y probado.
