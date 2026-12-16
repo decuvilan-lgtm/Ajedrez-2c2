@@ -24,11 +24,14 @@ src/
     local-store.js        # persistencia local y validación de datos
     match-controller.js   # estado y reglas de flujo de partida
     replay-session.js     # reconstrucción y navegación de repetición
+    team-control-policy.js # política pura de delegación temporal 2C2
   ui/
     board-view.js         # render e interacción del tablero
     match-view.js         # presentación de partida
 tests/
   replay-session.test.js  # pruebas del dominio de repetición
+  local-store.test.js     # pruebas de persistencia local
+  team-control-policy.test.js # pruebas de delegación 2C2
 .github/workflows/
   web-checks.yml          # validación automática en GitHub Actions
 ```
@@ -51,7 +54,7 @@ Esto sigue siendo una reconstrucción en progreso, no una paridad completa con G
 - El motor chess.js 0.10.3 se carga desde CDN; requiere conexión para iniciar.
 - El almacenamiento usa localStorage: los datos permanecen en ese navegador/dispositivo y no se sincronizan.
 - El reloj, las acciones 2C2, chat y estado son locales; no existe servidor autoritativo.
-- La política completa de delegación de asientos, cambio de asientos y consentimiento de tablas todavía no está portada.
+- La política pura de delegación temporal 2C2 ya está portada y probada como módulo aislado; falta conectarla al flujo de partida y a un servicio online autoritativo. El cambio de asientos y el consentimiento completo de tablas siguen pendientes.
 - El análisis actual es descriptivo; no equivale a Stockfish, coach, variantes ni categorías del proyecto original.
 - Siguen pendientes bots/Stockfish, NEXUS SOLO/TEAM, resultados competitivos, perfiles remotos, estadísticas, amigos, clubes, copas, matchmaking, salas privadas, reconexión y sincronización online.
 - Los assets originales (piezas, avatares, emotes y demás recursos) aún no se han portado por completo.
