@@ -32,6 +32,7 @@ tests/
   replay-session.test.js  # pruebas del dominio de repetición
   local-store.test.js     # pruebas de persistencia local
   team-control-policy.test.js # pruebas de delegación 2C2
+  ui-contract.test.js       # integridad de referencias DOM
 .github/workflows/
   web-checks.yml          # validación automática en GitHub Actions
 ```
