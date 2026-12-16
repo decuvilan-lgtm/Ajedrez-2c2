@@ -35,6 +35,7 @@ tests/
   team-control-policy.test.js # pruebas de delegación 2C2
   ui-contract.test.js       # integridad de referencias DOM
   nexus-rating.test.js     # cálculos NEXUS V2 y separación de parejas
+  match-controller.test.js # turnos, relojes, resultados y tablas
 .github/workflows/
   web-checks.yml          # validación automática en GitHub Actions
 ```
@@ -56,8 +57,8 @@ Esto sigue siendo una reconstrucción en progreso, no una paridad completa con G
 
 - El motor chess.js 0.10.3 se carga desde CDN; requiere conexión para iniciar.
 - El almacenamiento usa localStorage: los datos permanecen en ese navegador/dispositivo y no se sincronizan.
-- El reloj, las acciones 2C2, chat y estado son locales; no existe servidor autoritativo.
-- La política pura de delegación temporal 2C2 ya está portada y probada como módulo aislado; falta conectarla al flujo de partida y a un servicio online autoritativo. El cambio de asientos y el consentimiento completo de tablas siguen pendientes.
+- El reloj, las acciones 2C2, chat y estado son locales; no existe servidor autoritativo. Los relojes se restauran al deshacer y las tablas locales requieren voto de todos los asientos.
+- La política pura de delegación temporal 2C2 ya está portada y probada como módulo aislado; falta conectarla a un servicio online autoritativo. Las tablas locales requieren consentimiento de todos los asientos. El cambio de asientos sigue siendo una propuesta y todavía no intercambia posiciones.
 - El análisis actual es descriptivo; no equivale a Stockfish, coach, variantes ni categorías del proyecto original.
 - Las fórmulas NEXUS V2 individual y por pareja ya están portadas y probadas como dominio aislado; aún falta integrarlas con perfiles, historial de resultados y rankings. Siguen pendientes bots/Stockfish, perfiles remotos, estadísticas completas, amigos, clubes, copas, matchmaking, salas privadas, reconexión y sincronización online.
 - Los assets originales (piezas, avatares, emotes y demás recursos) aún no se han portado por completo.
