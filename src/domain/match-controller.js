@@ -6,10 +6,10 @@ export class MatchController extends EventTarget {
   seat(){const t=this.team(); return this.mode==='2c2' ? (t==='white'?(this.seatMoves[t]%2===0?'A':'C'):(this.seatMoves[t]%2===0?'B':'D')) : (t==='white'?'A':'B');}
   playerName(id){return ({A:'Jugador A',B:'Jugador B',C:'Jugador C',D:'Jugador D'})[id]||id;}
   tick(){if(!this.running||this.game.game_over())return;const now=Date.now(),delta=(now-this.lastTick)/1000;this.lastTick=now;this.times[this.team()]=Math.max(0,this.times[this.team()]-delta);if(this.times[this.team()]===0){this.running=false;this.result={winner:this.team()==='white'?'black':'white',reason:'Tiempo agotado'};}this.emit();}
-  move(from,to){if(!this.running)return false;const m=this.game.move({from,to,promotion:'q'});if(!m)return false;this.seatMoves[m.color==='w'?'white':'black']++;this.log.push({san:m.san,from:m.from,to:m.to,color:m.color,seat:this.seatMoves[m.color==='w'?'white':'black']%2===1?(m.color==='w'?'A':'B'):(m.color==='w'?'C':'D'),fen:this.game.fen()});this.lastTick=Date.now();if(this.game.game_over())this.running=false;this.emit();return true;}
+  move(from,to){if(!this.running)return false;const actor=this.seat();const m=this.game.move({from,to,promotion:'q'});if(!m)return false;this.seatMoves[m.color==='w'?'white':'black']++;this.log.push({san:m.san,from:m.from,to:m.to,color:m.color,seat:actor,fen:this.game.fen()});this.lastTick=Date.now();if(this.game.game_over())this.running=false;this.emit();return true;}
   undo(){if(!this.log.length)return;this.game.undo();const m=this.log.pop();this.seatMoves[m.color==='w'?'white':'black']=Math.max(0,this.seatMoves[m.color==='w'?'white':'black']-1);this.running=true;this.result=null;this.emit();}
-  suggest(text){this.suggestion={seat:this.seat(),text,at:Date.now()};this.emit();}
-  question(text){this.question={seat:this.seat(),text,at:Date.now()};this.emit();}
+  suggest(text){const now=Date.now();if(now-this.lastSuggestion<2000)return false;this.lastSuggestion=now;this.suggestion={seat:this.seat(),text,at:now};this.emit();return true;}
+  question(text){const now=Date.now();if(now-this.lastQuestion<2000)return false;this.lastQuestion=now;this.question={seat:this.seat(),text,at:now};this.emit();return true;}
   swapSeats(){if(this.mode!=='2c2')return;this.swap={seat:this.seat(),at:Date.now(),status:'propuesta'};this.emit();}
   sendChat(text){if(text.trim()){this.chat.push({seat:this.seat(),text:text.trim(),at:Date.now()});this.emit();}}
   offerDraw(){const t=this.team();this.draw[t]=true;if(this.draw.white&&this.draw.black){this.running=false;this.result={winner:null,reason:'Tablas por acuerdo'};}this.emit();}
