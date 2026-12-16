@@ -13,5 +13,5 @@ test('every DOM id used by the application exists in the HTML shell', () => {
 });
 
 test('HTML loads the modular application entry point', () => {
-  assert.match(html, /<script type="module" src="\\.\\/src\\/app\\.js"><\\/script>/);
+  assert.ok(html.includes('<script type="module" src="./src/app.js"></script>'));
 });
