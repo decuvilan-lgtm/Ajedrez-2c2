@@ -1,0 +1,9 @@
+{
+  "name": "Ajedrez 2c2",
+  "short_name": "Ajedrez 2c2",
+  "description": "Ajedrez en equipo: cuatro jugadores y un tablero.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#14110e",
+  "theme_color": "#14110e"
+}
