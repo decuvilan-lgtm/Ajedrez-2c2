@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/app.js && node --check src/domain/match-controller.js && node --check src/domain/local-store.js && node --check src/domain/replay-session.js && node --check src/domain/team-control-policy.js && node --check src/domain/nexus-rating.js && node --check src/domain/friends-service.js && node --check src/domain/club-authority.js && node --check src/ui/board-view.js && node --check src/ui/match-view.js && node --check src/domain/club-service.js"
+    "check": "node --check src/app.js && node --check src/domain/match-controller.js && node --check src/domain/local-store.js && node --check src/domain/replay-session.js && node --check src/domain/team-control-policy.js && node --check src/domain/nexus-rating.js && node --check src/domain/friends-service.js && node --check src/domain/club-authority.js && node --check src/ui/board-view.js && node --check src/ui/match-view.js && node --check src/domain/club-service.js && node --check src/domain/club-chat-service.js"
   }
 }
