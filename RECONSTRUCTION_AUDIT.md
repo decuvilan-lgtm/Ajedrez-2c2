@@ -135,3 +135,8 @@ No se declarará completa la reconstrucción por tener una página que carga o u
 - No aplicable (con justificación basada en la fuente).
 
 La fuente Godot se mantiene intacta. Los cambios de reconstrucción se realizan en el repositorio web separado.
+
+
+## 7. Portabilidad añadida en esta iteración
+
+Se incorporó `src/domain/club-service.js`, cotejado con `domain/social/clubs_service.gd` y `domain/social/club_chat_service.gd` como fuentes de alcance. El servicio implementa catálogo paginado y búsqueda, detalle visto, creación local, membresía pública, acceso por NEXUS, acceso por invitación, solicitudes, aprobación/rechazo, invitaciones, asignación de roles y expulsión mediante `ClubAuthority`. Conserva el máximo de 50 miembros y persistencia local versionada. Se añadieron pruebas para los flujos principales. El chat, desafíos amistosos 1C1/2C2, selección de equipos, creación de partidas observables y replay de club siguen pendientes de portar; ninguna de estas funciones se presenta como online real.
