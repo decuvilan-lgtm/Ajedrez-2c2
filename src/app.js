@@ -79,6 +79,7 @@ function startLiveGame(mode) {
 
   $('analysis-card').hidden = true;
   $('replay-controls').hidden = true;
+  ['undo', 'suggest', 'question', 'swap', 'draw', 'resign', 'save-replay'].forEach(id => { $(id).disabled = false; });
   $('analyze').hidden = false;
   $('analyze').textContent = 'Analizar';
   $('reset').textContent = '＋ Nueva partida';
