@@ -26,6 +26,8 @@ src/
     replay-session.js     # reconstrucción y navegación de repetición
     team-control-policy.js # política pura de delegación temporal 2C2
     nexus-rating.js        # fórmulas NEXUS V2 individual y por pareja
+    friends-service.js     # solicitudes y lista local de amistades
+    club-authority.js      # jerarquía de roles, cupos y permisos de clubes
   ui/
     board-view.js         # render e interacción del tablero
     match-view.js         # presentación de partida
@@ -36,6 +38,8 @@ tests/
   ui-contract.test.js       # integridad de referencias DOM
   nexus-rating.test.js     # cálculos NEXUS V2 y separación de parejas
   match-controller.test.js # turnos, relojes, resultados y tablas
+  friends-service.test.js  # solicitudes y persistencia de amistades
+  club-authority.test.js   # permisos y jerarquía de clubes
 .github/workflows/
   web-checks.yml          # validación automática en GitHub Actions
 ```
@@ -60,7 +64,7 @@ Esto sigue siendo una reconstrucción en progreso, no una paridad completa con G
 - El reloj, las acciones 2C2, chat y estado son locales; no existe servidor autoritativo. Los relojes se restauran al deshacer y las tablas locales requieren voto de todos los asientos.
 - La política pura de delegación temporal 2C2 ya está portada y probada como módulo aislado; falta conectarla a un servicio online autoritativo. Las tablas locales requieren consentimiento de todos los asientos. El cambio de asientos sigue siendo una propuesta y todavía no intercambia posiciones.
 - El análisis actual es descriptivo; no equivale a Stockfish, coach, variantes ni categorías del proyecto original.
-- Las fórmulas NEXUS V2 individual y por pareja ya están portadas y probadas como dominio aislado; aún falta integrarlas con perfiles, historial de resultados y rankings. Siguen pendientes bots/Stockfish, perfiles remotos, estadísticas completas, amigos, clubes, copas, matchmaking, salas privadas, reconexión y sincronización online.
+- Las fórmulas NEXUS V2 individual y por pareja ya están portadas y probadas como dominio aislado; aún falta integrarlas con perfiles, historial de resultados y rankings. Los estados locales de amistades/solicitudes y las reglas de autoridad de clubes ya están portados y probados como módulos aislados. Todavía no hay envío de solicitudes a usuarios remotos ni persistencia compartida de clubes. Siguen pendientes bots/Stockfish, perfiles remotos, estadísticas completas, interfaz social, copas, matchmaking, salas privadas, reconexión y sincronización online.
 - Los assets originales (piezas, avatares, emotes y demás recursos) aún no se han portado por completo.
 - Las pruebas actuales cubren el módulo de repetición; todavía faltan pruebas de integración, navegador y visuales en Android.
 
