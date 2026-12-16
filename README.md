@@ -1,34 +1,35 @@
 # Ajedrez 2C2 — reconstrucción web
 
-Esta es una reconstrucción independiente del proyecto Godot original. El código fuente Godot permanece intacto en [gavilandavid89-pixel/Ajedrez-2c2](https://github.com/gavilandavid89-pixel/Ajedrez-2c2).
+Reconstrucción independiente en HTML, CSS y JavaScript del proyecto Godot original. El repositorio Godot permanece intacto: [gavilandavid89-pixel/Ajedrez-2c2](https://github.com/gavilandavid89-pixel/Ajedrez-2c2).
 
-## Estado de la entrega
+## Implementado en esta etapa
 
-Se inició la separación modular del prototipo:
-- `src/domain/match-controller.js`: estado local de partida, alternancia de asientos, relojes de equipo, acciones y registro de mensajes.
-- `src/ui/board-view.js`: renderizado e interacción del tablero.
-- `src/ui/match-view.js`: presentación del estado y movimientos.
-- `src/app.js`: navegación y conexión de controles.
-- `RECONSTRUCTION_AUDIT.md`: alcance, inventario funcional y plan de paridad con Godot.
+- Tablero interactivo con movimientos legales, selección, casillas posibles, último movimiento y orientación.
+- Modos locales 2C2 y 1C1 con alternancia de asientos 2C2, relojes locales, historial de jugadas, deshacer y acciones de equipo.
+- Perfil local (nombre y avatar) y almacenamiento de partidas en el navegador.
+- Historial local de partidas guardadas y apertura en modo repetición de solo lectura.
+- Panel de revisión básica que identifica capturas, jaques y mate a partir de la notación de la partida.
+- Interfaz responsive con tema carbón, madera, crema y dorado.
 
-La aplicación ofrece una base local para 2C2 y 1C1, reloj por equipo, historial, deshacer, giro del tablero, sugerir/cuestionar con cooldown local, propuesta de cambio de asiento, oferta básica de tablas, rendición y chat local.
+## Limitaciones conocidas
 
-## Limitaciones que siguen pendientes
-
-Esto **todavía no es la reconstrucción completa**. No se debe presentar como terminada ni como online:
-- El motor chess.js 0.10.3 se carga desde CDN; sin conexión no arranca el tablero.
-- El reloj y el estado son locales y no autoritativos.
-- El chat, las sugerencias, las preguntas y el cambio de asiento solo existen en la sesión del navegador; no hay sincronización con compañeros.
-- El acuerdo de tablas es una simplificación local, no reproduce todavía el protocolo completo de aprobación por compañeros.
-- La propuesta de cambio de asiento todavía no cambia efectivamente la asignación.
-- Faltan el motor/bots del proyecto, NEXUS real, perfiles persistentes, estadísticas, amigos, clubes, copas, matchmaking, salas privadas, reconexión, historial persistente, replay, análisis/coach y portado completo de assets.
-- No se han ejecutado todavía pruebas de navegador automatizadas ni pruebas de regresión visual en móvil/tablet.
+Esto sigue siendo una reconstrucción en progreso, no una paridad completa con Godot:
+- El motor chess.js 0.10.3 se carga desde CDN; requiere conexión para iniciar.
+- El almacenamiento usa localStorage: los datos permanecen en ese navegador/dispositivo y no se sincronizan.
+- El reloj, las acciones 2C2, chat y estado son locales; no existe servidor autoritativo.
+- El cambio de asiento sigue siendo una propuesta visual, y el acuerdo de tablas no implementa el consentimiento completo de los cuatro asientos.
+- La repetición abre la partida guardada y muestra su secuencia completa; falta navegación paso a paso y controles avanzados de reproducción.
+- El panel de análisis es descriptivo y heurístico; no equivale al motor Stockfish ni a las categorías de evaluación del proyecto original.
+- Siguen pendientes bots/Stockfish, NEXUS SOLO/TEAM, resultados competitivos, perfiles remotos, estadísticas, amigos, clubes, copas, matchmaking, salas privadas, reconexión y sincronización online.
+- Los assets originales (piezas, avatares, emotes y demás recursos) aún no se han portado por completo.
+- No se han ejecutado todavía pruebas reales de navegador ni pruebas visuales en Android. No se debe considerar validado hasta hacerlo.
 
 ## Ejecutar
 
-Servir la raíz del repositorio con cualquier servidor estático y abrir `index.html`. El motor chess.js se obtiene de cdnjs.
+Publicar la raíz del repositorio en un hosting estático y abrir `index.html`. Para el motor de reglas se usa cdnjs.
 
-## Fuente y documentación
+## Repositorios
 
-- Proyecto Godot: https://github.com/gavilandavid89-pixel/Ajedrez-2c2
-- Auditoría: [RECONSTRUCTION_AUDIT.md](./RECONSTRUCTION_AUDIT.md)
+- Fuente Godot: https://github.com/gavilandavid89-pixel/Ajedrez-2c2
+- Reconstrucción web: https://github.com/decuvilan-lgtm/Ajedrez-2c2
+- Auditoría de alcance: [RECONSTRUCTION_AUDIT.md](./RECONSTRUCTION_AUDIT.md)
