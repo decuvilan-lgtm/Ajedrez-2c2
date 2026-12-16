@@ -91,10 +91,10 @@ export class LocalStore {
       players: game.players
     });
     if (!item) return null;
-    this.data.games.unshift(item);
-    this.data.games = this.data.games.slice(0, MAX_SAVED_GAMES);
+    const previousGames = this.data.games;
+    this.data.games = [item, ...previousGames].slice(0, MAX_SAVED_GAMES);
     if (!this.write()) {
-      this.data.games = this.data.games.filter(saved => saved.id !== id);
+      this.data.games = previousGames;
       return null;
     }
     return { ...item, moves: item.moves.map(move => ({ ...move })) };
