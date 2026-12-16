@@ -25,6 +25,7 @@ src/
     match-controller.js   # estado y reglas de flujo de partida
     replay-session.js     # reconstrucción y navegación de repetición
     team-control-policy.js # política pura de delegación temporal 2C2
+    nexus-rating.js        # fórmulas NEXUS V2 individual y por pareja
   ui/
     board-view.js         # render e interacción del tablero
     match-view.js         # presentación de partida
@@ -33,6 +34,7 @@ tests/
   local-store.test.js     # pruebas de persistencia local
   team-control-policy.test.js # pruebas de delegación 2C2
   ui-contract.test.js       # integridad de referencias DOM
+  nexus-rating.test.js     # cálculos NEXUS V2 y separación de parejas
 .github/workflows/
   web-checks.yml          # validación automática en GitHub Actions
 ```
@@ -57,7 +59,7 @@ Esto sigue siendo una reconstrucción en progreso, no una paridad completa con G
 - El reloj, las acciones 2C2, chat y estado son locales; no existe servidor autoritativo.
 - La política pura de delegación temporal 2C2 ya está portada y probada como módulo aislado; falta conectarla al flujo de partida y a un servicio online autoritativo. El cambio de asientos y el consentimiento completo de tablas siguen pendientes.
 - El análisis actual es descriptivo; no equivale a Stockfish, coach, variantes ni categorías del proyecto original.
-- Siguen pendientes bots/Stockfish, NEXUS SOLO/TEAM, resultados competitivos, perfiles remotos, estadísticas, amigos, clubes, copas, matchmaking, salas privadas, reconexión y sincronización online.
+- Las fórmulas NEXUS V2 individual y por pareja ya están portadas y probadas como dominio aislado; aún falta integrarlas con perfiles, historial de resultados y rankings. Siguen pendientes bots/Stockfish, perfiles remotos, estadísticas completas, amigos, clubes, copas, matchmaking, salas privadas, reconexión y sincronización online.
 - Los assets originales (piezas, avatares, emotes y demás recursos) aún no se han portado por completo.
 - Las pruebas actuales cubren el módulo de repetición; todavía faltan pruebas de integración, navegador y visuales en Android.
 
